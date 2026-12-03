@@ -82,8 +82,8 @@ El proyecto utiliza Git LFS para poder gestionar de forma ágil los archivos bia
 git lfs install
 
 # Clonar del repositorio oficial
-git clone https://github.com/ROSNLR5/rs-downloader-pro.git
-cd rs-downloader-pro
+git clone https://github.com/ROSNLR5/RS-Downloader-Pro.git
+cd RS-Downloader-Pro
 
 # Forzar la descarga correcta de binarios locales LFS
 git lfs pull

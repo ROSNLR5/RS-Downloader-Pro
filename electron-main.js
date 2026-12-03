@@ -89,7 +89,7 @@ function downloadFileWithProgress(url, dest, onProgress, onSuccess, onError) {
   });
 }
 
-function startCustomDownload(mainWindow, targetVersion = '1.5.0') {
+function startCustomDownload(mainWindow, targetVersion = '1.3.0') {
   mainWindow.webContents.send('updater-status', { 
     status: 'checking', 
     message: 'Buscando actualizador en GitHub Releases...' 
@@ -187,8 +187,12 @@ function startCustomDownload(mainWindow, targetVersion = '1.5.0') {
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
-    width: 950,
-    height: 650,
+    width: 1120,
+    height: 740,
+    minWidth: 380,
+    minHeight: 540,
+    show: false,
+    backgroundColor: '#0a0a0a',
     frame: false,
     icon: path.join(__dirname, 'public/icon.png'),
     webPreferences: {
@@ -197,6 +201,18 @@ function createWindow() {
     },
     title: "RS Downloader Pro",
     autoHideMenuBar: true
+  });
+
+  mainWindow.once('ready-to-show', () => {
+    mainWindow.show();
+  });
+
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('http') && !url.startsWith('http://localhost:3000') && !url.startsWith('http://127.0.0.1:3000')) {
+      shell.openExternal(url);
+      return { action: 'deny' };
+    }
+    return { action: 'allow' };
   });
 
   mainWindow.setMenu(null);

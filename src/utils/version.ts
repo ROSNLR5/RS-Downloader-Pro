@@ -15,8 +15,8 @@ export function getAppVersion(): string {
         console.error("Failed to query app version from Electron:", e);
       }
     }
-    // 2. Return cached or default version from package.json
-    return localStorage.getItem('rs_downloader_version') || packageJson.version;
+    // 2. Return version directly from package.json so downgrades/updates reflect immediately
+    return packageJson.version;
   }
   return packageJson.version;
 }
